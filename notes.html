@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Notes</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#242424;--soft:#616161;--line:#8a8a8a;--accent:#0f6cbd;--on:#fff;--note:#fff9db;--warn:#8a3707;--warnbg:#fdf0e6}
+@media (prefers-color-scheme:dark){:root{--bg:#292929;--fg:#f5f5f5;--soft:#c2c2c2;--line:#8f8f8f;--accent:#7ab8f0;--on:#10243a;--note:#38341f;--warn:#ffc599;--warnbg:#45301f}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+#subject{font-size:16px;font-weight:600;margin:0;overflow-wrap:anywhere}
+#from{color:var(--soft);margin:2px 0 14px;overflow-wrap:anywhere}
+label{display:block;font-weight:600;margin-bottom:6px}
+textarea{width:100%;height:45vh;min-height:140px;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--note);color:var(--fg);font:inherit;resize:vertical}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--fg);cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+#status{margin:12px 0 0;min-height:1.45em}
+#count,#edited{color:var(--soft);font-size:12px;margin:6px 0 0}
+.warn{color:var(--warn);background:var(--warnbg);padding:9px 11px;border-radius:4px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<p id="empty">Select an email to see or add its note.</p>
+<main id="panel" hidden>
+  <h1 id="subject"></h1>
+  <p id="from"></p>
+  <label for="note">My note</label>
+  <textarea id="note" placeholder="Type a note about this email"></textarea>
+  <p id="count"></p>
+  <p id="edited"></p>
+  <div class="row">
+    <button id="save" class="main">Save note</button>
+    <button id="stamp">Add date</button>
+    <button id="remove">Delete note</button>
+  </div>
+  <p id="status" role="status"></p>
+</main>
+<p id="catwarn" class="warn" hidden></p>
+<p id="drafts" class="warn" hidden></p>
+<script src="notes.js"></script>
+</body>
+</html>
